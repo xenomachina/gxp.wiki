@@ -5,11 +5,11 @@ Why go off and create a whole new templating language? Aren't there already more
 
 ## GXP is Secure by Default
 
-When you use insert dynamic content in a GXP (eg: via <gxp:eval>) it
+When you use insert dynamic content in a GXP (eg: via `<gxp:eval>`) it
 is automatically escaped and/or quoted in a manner appropriate for the
-current context. If you are in a <script> block, GXP knows that you
-are dealing with JavaScript. If you are in a <style> block, CSS
-escaping is used. If you are inside of an "onclick" attribute both
+current context. If you are in a `<script>` block, GXP knows that you
+are dealing with JavaScript. If you are in a `<style>` block, CSS
+escaping is used. If you are inside of an `onclick` attribute both
 JavaScript and HTML escaping are brought into play, and it's all done
 without you having to think about it.
 
@@ -34,8 +34,8 @@ GXP verifies many things at compile time:
 
 Most other templating systems do none of this. When composing complex
 pages it is terribly easy to leave off a close tag, forget to include
-a required attribute, or even have a typo so you get <imput> when you
-meant <input>. Compile time checks for this sort of correctness
+a required attribute, or even have a typo so you get `<imput>` when you
+meant `<input>`. Compile time checks for this sort of correctness
 guarantee that we generate much higher-quality and standards compliant
 markup.
 
@@ -83,7 +83,7 @@ Eventually JSP's support for internationalization improved
 somewhat: custom tag libraries were developed that could look up
 messages by ID. To use these libraries one must move all of the
 untranslated content out of the JSPs and painstakingly convert them
-into MessageFormat-style strings. This is a tedious and error-prone
+into `MessageFormat`-style strings. This is a tedious and error-prone
 process, and the end result is JSPs that are much harder to maintain
 and debug because every trace of natural language has been extracted
 from them.
