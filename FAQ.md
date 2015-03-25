@@ -1,6 +1,5 @@
-== XML Syntax ==
-
-=== Why do I keep getting "not well-formed" errors? ===
+## XML Syntax
+### Why do I keep getting "not well-formed" errors?
 
 GXP is an XML language. XML has a concept of "well-formedness". Your file does
 not comply, hence the problem. XML is much more strict than HTML (and HTML is
@@ -17,91 +16,92 @@ The most common problems people run into are:
   * tags must be nested correctly.
 
 
-=== How do I use entities like nbsp?===
+### How do I use entities like nbsp?
 
 Your document must include a doctype to tell the xml parser about html
 entities.  Try inserting this at the top of your document:
 
-{{{
+```xml
 <?xml version="1.0" ?>
 <!DOCTYPE gxp:template SYSTEM "http://gxp.googlecode.com/svn/trunk/resources/xhtml.ent">
-}}}
+```
 
-
-=== What does "unbound prefix" mean? ===
+### What does "unbound prefix" mean?
 
 This means that you're using an XML namespace prefix (eg: the `"gxp:"` in `"<gxp:template>"`) that hasn't been declared. To fix the problem you need to add an `xmlns` declaration to your `<gxp:template>` element. For example:
 
-{{{
+```xml
 <gxp:template name="com.google.foo.Bar"
               xmlns="http://www.w3.org/1999/xhtml"
               xmlns:call="http://google.com/2001/gxp/call"
               xmlns:expr="http://google.com/2001/gxp/expressions"
               xmlns:gxp="http://google.com/2001/gxp">
-}}}
+```
 
-See also [http://www.w3.org/TR/REC-xml-names/#ns-decl Namespaces in XML 1.0: Declaring Namespaces].
+See also [Namespaces in XML 1.0: Declaring Namespaces](http://www.w3.org/TR/REC-xml-names/#ns-decl).
 
 
-=== The <input> element doesn't support onClick, onFocus, or onChange. What should I do? ===
+### The `<input>` element doesn't support `onClick`, `onFocus`, or `onChange`. What should I do?
 
 It does, only they're called `onclick`, `onfocus`, and `onchange`. GXP is based on XHTML, and in XHTML, all HTML attribute and element names are lowercase.
 
 
-=== How to I make a checkbox/radio-button checked? ===
+### How to I make a checkbox/radio-button checked?
 
-I have a checkbox/radio-button that I want to be always checked. In HTML I'd write <input type="checkbox" name="foo" value="bar" checked>, but this doesn't work in GXP. What should I do?
+I have a checkbox/radio-button that I want to be always checked. In HTML I'd write `<input type="checkbox" name="foo" value="bar" checked>`, but this doesn't work in GXP. What should I do?
 
 This is another XHTML versus HTML difference. In GXP and XHTML you make a boolean attribute 'true' by making its value the same as its name. So to make something checked, you need to write `checked="checked"`.
 
 If the attribute's value is dynamic, just use a boolean expression as the value in GXP. eg: `expr:checked='foo.isBar()'`
 
 
-=== I need the onclick attribute to have quotes in it, but GXP requires that I escape them with &quot;. How do I prevent GXP from doing this? ===
+### I need the `onclick` attribute to have quotes in it, but GXP requires that I escape them with `&quot;`. How do I prevent GXP from doing this?
 
 It's actually okay for these quotes to be escaped. Standards conforming browsers are supposed to un-escape the entities in these attributes before passing them to the JavaScript interpreter. So the following example is valid HTML:
 
-{{{
+```xml
 <a href="#" onclick="alert(&quot;Hello World&quot;)">Click here</a>
-}}}
+```
 
 JavaScript also allows single quotes around string literals, so the following is also valid:
 
-{{{
+```xml
 <a href="#" onclick="alert('Hello World')">Click here</a>
-}}}
+```
 
-=== Why isn't the XXXX attribute of the YYYY tag supported? ===
+### Why isn't the XXXX attribute of the YYYY tag supported?
 
 It probably isn't in the HTML 4.01 standard, or perhaps you forgot to make the attribute lowercase.
 
 If you need support for nonstandard attributes (or elements) you can create an alternate schema.
 
 
-== HTML Generation ==
+## HTML Generation
 
-=== How can I include a DOCTYPE in my resulting HTML pages? ===
+### How can I include a DOCTYPE in my resulting HTML pages?
 
 You can specify an HTML doctype for your template by using the `gxp:doctype` attribute in your root `<html>` node. It can take the following values:
 
-|| *Value* 		|| *HTML DOCTYPE* || *XHTML DOCTYPE* || *IE Mode* || *Mozilla Mode* ||
-|| `strict` 		|| `<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">` || `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">` || Standards || Standards ||
-|| `transitional` 	|| `<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">` || `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">` || Standards || Quirks ||
-|| `frameset` 		|| `<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">` || `<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd">` || Standards || Quirks ||
-|| `mobile` 		|| _not allowed_ || `<!DOCTYPE html PUBLIC "-//WAPFORUM//DTD XHTML Mobile 1.0//EN" "http://www.wapforum.org/DTD/xhtml-mobile10.dtd>` || || ||
-|| _attribute not present_ || N/A || N/A || Quirks || Quirks ||
+<table style="overflow: scroll">
+<tr><th> Value 		</th><th> HTML DOCTYPE </th><th> XHTML DOCTYPE </th><th> IE Mode </th><th> Mozilla Mode </th></tr>
+<tr><td> <code>strict</code> 		</td><td> <code>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd"&gt;</code> </td><td> <code>&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;</code> </td><td> Standards </td><td> Standards </td></tr>
+<tr><td> <code>transitional</code> 	</td><td> <code>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"&gt;</code> </td><td> <code>&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"&gt;</code> </td><td> Standards </td><td> Quirks </td></tr>
+<tr><td> <code>frameset</code> 		</td><td> <code>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd"&gt;</code> </td><td> <code>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-frameset.dtd"&gt;</code> </td><td> Standards </td><td> Quirks </td></tr>
+<tr><td> <code>mobile</code> 		</td><td> <em>not allowed</em> </td><td> <code>&lt;!DOCTYPE html PUBLIC "-//WAPFORUM//DTD XHTML Mobile 1.0//EN" "http://www.wapforum.org/DTD/xhtml-mobile10.dtd&gt;</code> </td><td> </td><td> </td></tr>
+<tr><td> <em>attribute not present</em> </td><td> N/A </td><td> N/A </td><td> Quirks </td><td> Quirks </td></tr>
+</table>
 
 Note that this does not cause your generated code to magically validate against the specified DTD.
 
 
-=== Why does it keep escaping the ampersands (`&`) in my URLs?  ===
+### Why does it keep escaping the ampersands (`&`) in my URLs?
 
-This is actually correct behavior. Strictly speaking, HTML with unescaped ampersands in URLs is invalid (and ambiguous). See also [http://htmlhelp.com/tools/validator/problems.html#amp Common HTML Validation Problems: Ampersands in URLs].
+This is actually correct behavior. Strictly speaking, HTML with unescaped ampersands in URLs is invalid (and ambiguous). See also [Common HTML Validation Problems: Ampersands in URLs](http://htmlhelp.com/tools/validator/problems.html#amp).
 
 
-== Escaping Generated Output ==
+## Escaping Generated Output
 
-=== Is there any way to prevent <gxp:eval> from escaping the value of the expression? ===
+### Is there any way to prevent <gxp:eval> from escaping the value of the expression?
 
 For most types of expressions
 `<gxp:eval>` (and expr: attributes) will do the equivalent of a `String.valueOf()` on the value, and
@@ -114,13 +114,13 @@ implementation of the appropriate `GxpClosure` interface, or instantiate one of
 the implementations included as part of the runtime library.
 
 
-=== How do get around having to escape characters when I write Javascript inside of a gxp file? ===
+### How do get around having to escape characters when I write Javascript inside of a gxp file?
 
-Illegal XML characters must be escaped inside a gxp file. This means `<` `>` `"` `'` and `&` all have to be escaped. Escaping these characters makes javascript hard to read; not escaping these characters renders the gxp file not compilable. One solution to this problem is to use CDATA to enclose the javascript. The XML parser will ignore everything enclosed by the CDATA tag. See the [http://www.w3.org/TR/REC-xml#sec-cdata-sect XML Specification] for more information.
+Illegal XML characters must be escaped inside a gxp file. This means `<` `>` `"` `'` and `&` all have to be escaped. Escaping these characters makes javascript hard to read; not escaping these characters renders the gxp file not compilable. One solution to this problem is to use CDATA to enclose the javascript. The XML parser will ignore everything enclosed by the CDATA tag. See the [XML Specification](http://www.w3.org/TR/REC-xml#sec-cdata-sect) for more information.
 
 Here's the syntax for using CDATA:
 
-{{{
+```xml
 <script type="text/javascript">
 <![CDATA[
 
@@ -130,9 +130,9 @@ function foo() {
 
 ]]>
 </script>
-}}}
+```
 
 Note that:
 
-  # Any gxp tag is ignored inside the CDATA block. This includes gxp:msg tags. So if you have strings that need to be translated, don't put them inside CDATA.
-  # You can't use CDATA if your block contains `<![CDATA[` or `]]>`
+1. Any gxp tag is ignored inside the CDATA block. This includes gxp:msg tags. So if you have strings that need to be translated, don't put them inside CDATA.
+2. You can't use CDATA if your block contains `<![CDATA[` or `]]>`
