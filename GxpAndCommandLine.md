@@ -1,20 +1,19 @@
-#summary Using GXP from the command-line.
+# Using GXP from the command-line.
 
-= Using GXP from the command-line =
+# Using GXP from the command-line
 
-== Initial Setup ==
+## Initial Setup
 
-First, youll need to [http://code.google.com/p/gxp/downloads/list
-download the GXP jar].
+First, youll need to [download the GXP jar](http://code.google.com/p/gxp/downloads/list).
 
 Once that's done, make sure it will run correctly in your environment by
 executing:
-{{{
+```xml
 java -cp gxp-0.2.4-beta.jar com.google.gxp.compiler.cli.Gxpc --help
-}}}
+```
 You should see something like this:
-{{{
-Usage: gxpc [flags...] [args...]
+```xml
+Usage: gxpc [[args...](flags...])
  --depend VAL          : location of dependency info file; enables dependency
                          checking
  --dir VAL             : output directory
@@ -37,7 +36,7 @@ Usage: gxpc [flags...] [args...]
  --warn VAL            : Sets warning options. VAL can be one of:
                          i18n (enable i18n warnings),
                          error (warnings are errors)
-}}}
+```
 If that's what you see, then move on to the next section.
 
 If you get an error message like "`Exception in thread "main"
@@ -45,10 +44,10 @@ java.lang.UnsupportedClassVersionError: Bad version number in .class
 file`" then you're using an old version of Java. To run the GXP compiler
 you'll need at least version 1.6 of Java.
 
-== Typical Usage ==
+## Typical Usage
 
 A typical GXP command line takes the form:
-{{{
+```xml
 java -cp gxp-0.2.4-beta.jar com.google.gxp.compiler.cli.Gxpc
   --verbose
   --dir /my/home/directory/bld
@@ -58,7 +57,7 @@ java -cp gxp-0.2.4-beta.jar com.google.gxp.compiler.cli.Gxpc
   --message_source com.example.foo.bar_messages
   /my/home/directory/src/com/example/*.gxp
 
-}}}
+```
 
 You'd normally write all of this on one line, but they're broken out
 line-by-line here to make it easier for us to go through the flags one
@@ -72,7 +71,7 @@ the verbosity.
 
 The `--dir` flag indicates the base directory for producing output.
 It defaults to the current working directory. Note that this is just a
-*base* directory. The compiler will create subdirectories under this
+**base** directory. The compiler will create subdirectories under this
 directory for some of its output.
 
 The `--source` flag is sort of the inverse of `--dir`: it
