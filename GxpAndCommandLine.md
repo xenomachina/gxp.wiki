@@ -1,5 +1,3 @@
-# Using GXP from the command-line.
-
 # Using GXP from the command-line
 
 ## Initial Setup
