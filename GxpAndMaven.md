@@ -1,13 +1,12 @@
-# TODO: Convert to Github flavored Markdown
+# Tips on using GXP with Maven
 
-#summary Tips on using GXP with Maven
-= Using GXP with Maven =
+## Using GXP with Maven
 
 GXP is available in the Maven central repository:
 
 http://repo2.maven.org/maven2/com/google/gxp/google-gxp/0.2.4-beta/
 
-{{{
+```xml
       <plugin>
         <artifactId>maven-antrun-plugin</artifactId>
         <executions>
@@ -28,4 +27,4 @@ http://repo2.maven.org/maven2/com/google/gxp/google-gxp/0.2.4-beta/
           </execution>
         </executions>
       </plugin>
-}}}
+```
