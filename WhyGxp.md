@@ -1,9 +1,9 @@
-= Why GXP? =
+# Why GXP?
 
 Why go off and create a whole new templating language? Aren't there already more than enough of them?  And especially in the Java world, isn't JSP a standard tool that is used and understood everywhere?  These are all good questions, and in many cases JSP may be perfectly sufficient for your needs, in which case you should definitely stick with what you know.  We feel, however, that GXP offers many advantages over other tools currently available.
 
 
-== GXP is Secure by Default ==
+## GXP is Secure by Default
 
 When you use insert dynamic content in a GXP (eg: via <gxp:eval>) it
 is automatically escaped and/or quoted in a manner appropriate for the
@@ -18,19 +18,19 @@ escaping is necessary (almost always) the onus is on the developer of
 the page to both remember to escape content, and to escape it in the
 proper way.
 
-Doing proper escaping and quoting by hand can be difficult and error-prone meaning that *with other tools it only takes a single oversight to make your site
-vulnerable to cross-site scripting (XSS) attacks*. Developers will
+Doing proper escaping and quoting by hand can be difficult and error-prone meaning that **with other tools it only takes a single oversight to make your site
+vulnerable to cross-site scripting (XSS) attacks**. Developers will
 inevitably make mistakes and this will lead to security problems.
 Using GXP this problem becomes a thing of the past. 
 
-== GXP Performs Markup Validation ==
+## GXP Performs Markup Validation
 
 GXP verifies many things at compile time:
 
-  * checks for well-formedness (eg: tags are closed properly and do not overlap inappropriately)
-  * only allows for known tags and attributes
-  * verifies that tags have required attributes
-  * verifies that statically defined attribute values are appropriate
+  - checks for well-formedness (eg: tags are closed properly and do not overlap inappropriately)
+  - only allows for known tags and attributes
+  - verifies that tags have required attributes
+  - verifies that statically defined attribute values are appropriate
 
 Most other templating systems do none of this. When composing complex
 pages it is terribly easy to leave off a close tag, forget to include
@@ -39,7 +39,7 @@ meant <input>. Compile time checks for this sort of correctness
 guarantee that we generate much higher-quality and standards compliant
 markup.
 
-== GXP Removes Unnecessary Whitespace ==
+## GXP Removes Unnecessary Whitespace
 
 GXP will completely remove virtually all unnecessary whitespace, and
 gives the GXP developer many options for whitespace handling when
@@ -49,7 +49,7 @@ Most templating systems blindly preserves whatever whitespace is in
 the source file. This forces developers to make a choice between less
 legible source code and bloated HTML.
 
-== GXP has a Sensible Modularization System ==
+## GXP has a Sensible Modularization System
 
 In GXP, factoring our part of a template is easy. You simply create a
 new template, and move the factored out content into it. The new
@@ -66,13 +66,13 @@ a tag library descriptor in XML. In other words, to factor out a chunk
 of a JSP you must create two separate things in two languages other
 than JSP.
 
-In many ways, *GXP's modularization system works like a modern
-programming language.* Imagine what Java programming would be
+In many ways, **GXP's modularization system works like a modern
+programming language.** Imagine what Java programming would be
 like if it was like JSP and every time you wanted to factor out some
 code into a separate method you had to update an XML descriptor and
 also write a "handler" in C.
 
-== GXP Simplifies Internationalization ==
+## GXP Simplifies Internationalization
 
 JSP's answer to internationalization used to be to send your JSP files
 to be translated. This leads to problems where updating the translated
@@ -88,8 +88,8 @@ process, and the end result is JSPs that are much harder to maintain
 and debug because every trace of natural language has been extracted
 from them.
 
-GXP uses a completely different approach. *In GXP the natural language
-(eg: English) content remains in your templates.* One simply marks
+GXP uses a completely different approach. **In GXP the natural language
+(eg: English) content remains in your templates.** One simply marks
 the content as a message, gives names to the placeholders, and
 examples for the dynamic values. This is a far easier operation to
 perform than the message extraction JSP requires as there is no change
@@ -103,10 +103,10 @@ GXP will also (unless otherwise instructed) warn against
 un-internationalized text at compile time (JSP has no such
 capability), making it easy to keep your templates internationalized.
 
-== GXP Templates Are Real Java Objects ==
+## GXP Templates Are Real Java Objects
 
-_to be written_
+*to be written*
 
-== Multiple Language Support ==
+## Multiple Language Support
 
-_to be written_
+*to be written*
